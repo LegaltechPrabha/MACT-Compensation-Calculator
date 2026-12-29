@@ -1,72 +1,220 @@
 <!doctype html>
 <html lang="en-IN">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MACT • Fatal accident calculator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MACT • Compensation worksheet | LegaltechPrabha</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#173936;font:16px/1.5 system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:28px 5%}header,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}header{border-bottom:1px solid #c3cdc4;padding-bottom:16px;font-weight:700}small,summary,a{color:#246357}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.15}h1{font-size:clamp(32px,5vw,52px);margin:30px 0 10px}h2{margin:0 0 16px}p{margin:8px 0 18px}article{display:grid;grid-template-columns:1fr 1fr;gap:18px}form,section{padding:24px;background:white;border-radius:18px;border:1px solid #d9dfd6;min-width:0}label{display:block;font-size:14px;font-weight:600;margin:14px 0}input,select,button{font:16px system-ui;width:100%;padding:12px;border:1px solid #adbeb5;border-radius:9px;background:white;color:inherit;margin-top:5px}button,summary{cursor:pointer;font-weight:600}button{background:#156154;color:white;border:0}button+button{background:#eaf1ec;color:#174c43}section{background:#103e39;color:white}section small{color:#bee6d3}strong{display:block;font:clamp(26px,4vw,40px) Georgia,serif;color:#ffdb96;margin:12px 0 22px;overflow-wrap:anywhere}.row{padding:10px 0;border-top:1px solid #ffffff35;font-size:14px;flex-wrap:wrap}details,footer{margin:18px 0;font-size:14px}footer{color:#48635f}section button{background:#fae0ab;color:#173936}button:hover{filter:brightness(.94)}@media(max-width:740px){article{grid-template-columns:100%}form,section{padding:18px}main{padding:18px 4%}}@media print{body,section,section small,strong{background:white;color:black}form,button,details,header{display:none}article{display:block}main{padding:0}}
+*{box-sizing:border-box}
+:root{--ink:#122f3c;--teal:#056960;--line:#d6dfdc;--gold:#efc37e}
+body{margin:0;color:var(--ink);background:#f4f5f1;font:16px/1.55 system-ui,sans-serif}
+header{background:var(--ink);color:white}
+.bar,main{width:min(1100px,92%);margin:auto}
+.bar,.line,nav,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{padding:17px 0}.bar b{display:flex;align-items:center;gap:10px}
+svg{width:36px;color:var(--gold)}
+button,input,select{font:inherit;border:1px solid #bacac9;background:white;color:inherit;border-radius:9px;padding:11px;max-width:100%;min-width:0}
+button,summary{font-weight:650;cursor:pointer}
+button:hover{filter:brightness(.94)}
+#language{background:transparent;color:white;padding:7px 15px}
+h1,h2,h3,p{margin:0}h1,h2{font:normal 46px/1.18 Georgia,serif;letter-spacing:-.025em}
+h1{margin:8px 0 12px}h2{font-size:26px;margin-bottom:18px}
+:lang(ta) h1,:lang(ta) h2{line-height:1.5;letter-spacing:0;font-size:1.35em}
+.intro{padding:32px 0 24px}
+small,.note,.intro p,footer{color:#45616b;font-size:14px}
+.tag{font-size:12px;font-weight:750;letter-spacing:.14em;color:var(--teal)}
+main{padding-bottom:30px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;align-items:start;gap:22px}
+form,aside,.law{background:white;border:1px solid var(--line);border-radius:18px;min-width:0;overflow:hidden}
+nav{background:#e3eae7;padding:6px;gap:4px}
+nav button{width:50%;border:0;background:none}
+nav [aria-pressed=true],.primary{background:var(--teal);color:white;border-color:var(--teal)}
+section,.pad,.actions,.law{padding:22px}
+section+section,.actions{border-top:1px solid var(--line)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:flex;flex-direction:column;justify-content:end;font-weight:600;font-size:14px;gap:6px;min-width:0}
+input,select{width:100%;font-size:16px;font-weight:400;min-height:48px}
+.wide,.note{grid-column:1/-1}
+.note{line-height:1.55}
+.actions{flex-wrap:wrap;gap:8px}.primary{flex:1 0 100%}
+.actions button:not(.primary){flex:auto}
+.hero{padding:26px;background:var(--ink);color:white;border-top:4px solid var(--gold)}
+.hero .tag{color:var(--gold)}.hero p{margin-top:10px}
+strong{display:block;font:normal clamp(28px,4vw,44px) Georgia,serif;overflow-wrap:anywhere;margin:8px 0;color:#ffdb9b}
+.line{font-size:14px;align-items:baseline;border-bottom:1px solid var(--line);padding:8px 0;flex-wrap:wrap;gap:4px}
+.line b{margin-left:auto;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.total{color:var(--teal);font-weight:bold;background:#eef7f4}
+h3{font-size:16px;margin:16px 0 4px}
+.pad p{margin:10px 0}.pad button{width:100%;margin-top:14px}
+.law{margin:20px 0;font-size:14px}.law p{margin-top:12px}a,summary{color:var(--teal)}
+:focus-visible{outline:3px solid #c58631;outline-offset:2px}
+[hidden]{display:none!important}
+@media(max-width:810px){.grid{display:block}aside{margin-top:18px}h1{font-size:34px}.intro{padding:20px 0}section,.pad,.hero,.actions,.law{padding:16px}.fields{gap:12px}html[lang=ta] .fields{grid-template-columns:1fr}.bar b{font-size:14px}.line{font-size:13px}}
+@media(max-width:380px){.fields{grid-template-columns:1fr}}
+@page{size:A4;margin:14mm}
+@media print{body{background:white;color:black;font-size:10pt}main{width:100%}form,header,.intro,.law,button,footer{display:none!important}.grid{display:block}aside{border:0}.hero,.pad{padding:6px;background:white;color:black}.hero .tag,strong{color:black}strong{font-size:22pt}.line{padding:3px;font-size:10pt;break-inside:avoid}.pad p{margin:4px 0}h3{break-after:avoid;margin-top:8px}.note,small{font-size:9pt}}
 </style>
-<main>
-<header>LegaltechPrabha <small>MACT &nbsp; / &nbsp; 01</small></header>
-<h1>Fatal accident calculator</h1>
-<p>Estimate loss of dependency for an earning adult aged 18–70. Other compensation heads and interest are excluded.</p>
-<article>
-<form id="caseForm" autocomplete="off">
-<h2>Case details</h2>
-<label>Age of deceased in completed years<input id="age" type="number" inputmode="numeric" required min="18" max="70" placeholder="e.g. 35"></label>
-<label>Monthly income after income tax (₹)<input id="income" type="number" inputmode="decimal" required min="0.01" max="100000000" step="0.01" placeholder="e.g. 30000"></label>
-<label>Employment<select id="job" required><option value="">Select employment</option><option value="fixed">Self-employed or fixed salary</option><option value="permanent">Permanent job</option></select></label>
-<label>Personal expenses<select id="share" required><option value="">Select family circumstances</option><option value="3">Married, 2–3 dependants (⅓)</option><option value="4">Married, 4–6 dependants (¼)</option><option value="5">Married, 7+ dependants (⅕)</option><option value="2">Bachelor, parents claiming (½)</option><option value="3">Bachelor, exceptional case (⅓)</option></select></label>
-<small>Count actual dependants. Use the exceptional deduction only with evidence of a large dependent family. If no option fits, assess separately.</small>
-<label>Future prospects<select id="rate"><option value="">Automatic by age and job</option><option>0</option><option>10</option><option>15</option><option>25</option><option>30</option><option>40</option><option>50</option></select>Percentage of monthly income</label>
-<button>Calculate loss</button><button type="button" id="sample">Try a sample case</button><button type="reset">Clear</button>
-</form>
-<section id="panel" tabindex="-1" aria-live="polite">
-<h2>Loss of dependency</h2>
-<div id="output"></div>
-<button hidden id="printBtn">Print / Save PDF</button>
-</section>
-</article>
-<details><summary>How the estimate works</summary>
-<p>Monthly income × (1 + future prospects) × family share × 12 × age multiplier. Amounts display up to two decimal places. Calculations use unrounded figures.</p>
-<p>Automatic rates for permanent employment and fixed salary or self-employment respectively are 50% and 40% below 40, 30% and 25% at 40–49, 15% and 10% at 50–59, and zero from 60. Check age boundaries and the applicable ruling before use. Choose a manual percentage where justified.</p>
-<p>Multipliers by completed age in this worksheet are 18–25 → 18, 26–30 → 17, 31–35 → 16, 36–40 → 15, 41–45 → 14, 46–50 → 13, 51–55 → 11, 56–60 → 9, 61–65 → 7 and 66–70 → 5.</p>
-</details>
-<footer>Based on <i>Sarla Verma v. DTC</i>, (2009) 6 SCC 121 and <a href="https://api.sci.gov.in/supremecourt/2013/38980/38980_2013_Judgement_31-Oct-2017.pdf">National Insurance Co. Ltd. v. Pranay Sethi</a>, (2017) 16 SCC 680. Check evidence and applicable law before filing. This estimate excludes consortium, funeral expenses, loss of estate, other losses and liability adjustments. Calculations run on your device.</footer>
-</main>
+<header><div class="bar"><b><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 3v31M6 10h28M10 35h20M8 10l-6 13h12zM32 10l-6 13h12zM2 23q6 9 12 0M26 23q6 9 12 0"/></svg>LegaltechPrabha</b><button id="language">தமிழ்</button></div></header>
+<main id="app"></main>
 <script>
-const get=id=>document.getElementById(id);
-const form=get('caseForm'),output=get('output'),printBtn=get('printBtn');
+'use strict';
+const $=id=>document.getElementById(id);
+let tamil=false,injury=false,sample=false,shown=false;
+const t=(en,ta)=>tamil?ta:en;
 const money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
-function clearResult(){
- output.innerHTML='<small>Enter the details or try a sample case to see each step of the calculation.</small>';
- printBtn.hidden=true;
+const labels={};
+function field(id,en,ta,opts={}){
+ const name=labels[id]=t(en,ta);
+ const {min=0,max=100000000,step=.01,required=false,wide=false,date=false}=opts;
+ return '<label class="'+(wide?'wide':'')+'">'+name+'<input id="'+id+'" name="'+id+'" '+
+ (date?'type="date" min="1900-01-01" max="2200-12-31"':'type="number" inputmode="'+(step===1?'numeric':'decimal')+'" min="'+min+'" max="'+max+'" step="'+step+'" placeholder="'+(required?'—':'0')+'"')+(required?' required':'')+'></label>';
 }
-function calculate(age,income,job,d,rate){
- const multiplier=[18,17,16,15,14,13,11,9,7,5][[25,30,35,40,45,50,55,60,65,70].findIndex(limit=>age<=limit)];
- const rates=job==='permanent'?[50,30,15,0]:[40,25,10,0];
- const percent=rate===''?rates[age<40?0:age<50?1:age<60?2:3]:Number(rate);
- const adjusted=income*(100+percent)/100;
- const annual=adjusted*(d-1)*12/d;
- return {multiplier,percent,adjusted,annual,total:annual*multiplier};
+function pick(id,en,ta,options){
+ labels[id]=t(en,ta);
+ return '<label class="wide">'+labels[id]+'<select required name="'+id+'" id="'+id+'">'+options.map(([v,a,b])=>'<option value="'+v+'">'+t(a,b)+'</option>').join('')+'</select></label>';
 }
-function show(sample){
- const age=+get('age').value,income=+get('income').value,d=+get('share').value,rate=get('rate').value;
- const {multiplier,percent,adjusted,annual,total}=calculate(age,income,get('job').value,d,rate);
- const row=(key,val)=>'<div class="row"><span>'+key+'</span><b>'+val+'</b></div>';
- output.innerHTML='<small>'+(sample?'SAMPLE CASE':'ESTIMATE')+' · AGE '+age+'</small><strong>'+money(total)+'</strong>'+
- '<p>'+get('job').selectedOptions[0].text+'<br>'+get('share').selectedOptions[0].text+'</p>'+
- row('Monthly income',money(income))+row('Future prospects '+percent+'%'+(rate===''?'':' (manual)'),'+ '+money(adjusted-income))+
- row('Personal expenses 1/'+d,'− '+money(adjusted/d))+row('Monthly contribution',money(annual/12))+
- row('Annual contribution',money(annual))+row('Multiplier','× '+multiplier)+
- '<p><small>Loss of dependency only. Verify the assumptions before use.</small></p>';
- printBtn.hidden=false;get('panel').focus();
+const note=(a,b)=>'<p class="note">'+t(a,b)+'</p>';
+const group=(title,body)=>'<section><h2>'+title+'</h2><div class="fields">'+body+'</div></section>';
+const amounts=[['medical','Medical bills','மருத்துவச் செலவு'],['travel','Transport','போக்குவரத்து'],['care','Attendant charges','உதவியாளர் செலவு'],['diet','Extra nourishment','கூடுதல் ஊட்டச்சத்து'],['pain','Pain and suffering','வலி மற்றும் வேதனை'],['amenities','Loss of amenities','வாழ்வின் வசதிகள் இழப்பு'],['future','Future treatment','எதிர்காலச் சிகிச்சை'],['other','Other proven loss','பிற நிரூபிக்கப்பட்ட இழப்பு']];
+const mode=()=>injury?t('Injury','காயம்'):t('Fatal accident','உயிரிழப்பு');
+function render(values={}){
+ document.documentElement.lang=tamil?'ta':'en-IN';
+ $('language').textContent=tamil?'English':'தமிழ்';
+ $('app').innerHTML='<div class="intro"><div class="tag">MACT &nbsp; / &nbsp; '+t('INDIA','இந்தியா')+' &nbsp; · &nbsp; V2.0</div><h1>'+t('Compensation calculator','இழப்பீட்டுக் கணிப்பான்')+'</h1><p>'+t('Motor accident claims for earning adults aged 18–70. Use figures supported by the record.','18–70 வயதுள்ள வருமானம் ஈட்டுவோருக்கான மோட்டார் விபத்து இழப்பீடு. சான்றுகளின் அடிப்படையில் தொகைகளை உள்ளிடவும்.')+'</p></div><div class="grid"><form id="form" autocomplete="off"><nav><button type="button" id="death" aria-pressed="'+!injury+'">'+t('Fatal accident','உயிரிழப்பு')+'</button><button type="button" id="hurt" aria-pressed="'+injury+'">'+t('Injury','காயம்')+'</button></nav>'+
+ group(t('01 / Earnings','01 / வருமானம்'),
+ field('age','Age in completed years','நிறைவடைந்த வயது',{min:18,max:70,step:1,required:true})+
+ field('income','Monthly income after tax (₹)','வரிக்குப் பின் மாத வருமானம் (₹)',{min:.01,required:true})+
+ (injury?field('loss','Loss of earning capacity (%)','வருமானம் ஈட்டும் திறன் இழப்பு (%)',{max:100,required:true,wide:true})+
+ note('Enter the assessed occupational impact, not the medical disability rating. Enter 0 if there is no permanent earnings loss.','தொழிலில் ஏற்படும் வருமான இழப்பை மதிப்பிடவும். மருத்துவ ஊன சதவீதத்தை அப்படியே பயன்படுத்த வேண்டாம். நிரந்தர இழப்பு இல்லையெனில் 0 இடவும்.')+
+ field('fp','Future prospects if justified (%)','பொருந்தினால் எதிர்கால வருமான உயர்வு (%)',{max:100,wide:true}):
+ pick('job','Employment','வேலை வகை',[['','Choose employment','தேர்வு செய்க'],['fixed','Self-employed or fixed salary','சுயதொழில் அல்லது நிலையான ஊதியம்'],['permanent','Permanent job','நிரந்தர வேலை']])+
+ pick('share','Personal expenses','தனிப்பட்ட செலவுகள்',[['','Select dependants','சார்ந்தவர்களைத் தேர்வு செய்க'],['3','Married · 2–3 dependants · ⅓','திருமணமானவர் · 2–3 பேர் · ⅓'],['4','Married · 4–6 dependants · ¼','திருமணமானவர் · 4–6 பேர் · ¼'],['5','Married · 7+ dependants · ⅕','திருமணமானவர் · 7+ பேர் · ⅕'],['2','Bachelor · parents claiming · ½','திருமணமாகாதவர் · பெற்றோர் · ½'],['3x','Bachelor · exceptional dependency · ⅓','திருமணமாகாதவர் · சிறப்பு நிலை · ⅓']])+
+ note('Count actual dependants. The exceptional ⅓ requires evidence of a large dependent family. If no option fits, assess separately.','உண்மையில் சார்ந்திருப்பவர்களை மட்டும் கணக்கிடவும். சிறப்பு ⅓ கழிவுக்கு பெரிய குடும்பம் சார்ந்திருப்பதற்கான சான்று தேவை. பொருத்தமில்லையெனில் தனியே கணக்கிடவும்.')+
+ pick('rate','Future prospects (%)','எதிர்கால வருமான உயர்வு (%)',[['auto','Automatic by age and job','வயது மற்றும் வேலைப்படி'],...[0,10,15,25,30,40,50].map(n=>[n,n+'%',n+'%'])])))+
+ group(t('02 / Other heads (₹)','02 / பிற இழப்பீடுகள் (₹)'),
+ (injury?field('past','Actual income lost during treatment (₹)','சிகிச்சைக் கால உண்மையான வருமான இழப்பு (₹)',{wide:true})+amounts.map(a=>field(...a)).join(''):
+ pick('basis','Conventional amounts','மரபுவழித் தொகைகள்',[['manual','Enter manually','கைமுறையாக'],['0','2017 base amounts','2017 அடிப்படை'],['1','One 10% increase','ஒரு 10% உயர்வு'],['2','Two 10% increases','இரண்டு 10% உயர்வுகள்'],['3','Three 10% increases','மூன்று 10% உயர்வுகள்']])+
+ note('Choose the applicable basis or enter amounts. Each increase compounds the previous figure. Check timing and each eligible relationship independently.','பொருந்தும் அளவைத் தேர்வு செய்யவும். ஒவ்வொரு உயர்வும் முந்தைய தொகையின் மீது கணக்கிடப்படும். காலத்தையும் உறவின் தகுதியையும் சரிபார்க்கவும்.')+
+ field('estate','Loss of estate','சொத்திழப்பு')+field('funeral','Funeral expenses','இறுதிச் சடங்கு')+
+ field('unit','Consortium per person','உறவிழப்பு நபர் ஒன்றுக்கு')+field('count','Eligible persons','தகுதியுள்ளோர்',{step:1,max:100})+
+ field('medical','Medical bills','மருத்துவச் செலவு')+field('other','Other proven loss','பிற நிரூபிக்கப்பட்ட இழப்பு'))+
+ note('Blank optional amounts count as zero. Avoid double counting.','விடப்பட்ட தொகைகள் பூஜ்ஜியமாகும். ஒரே இழப்பை இருமுறை சேர்க்க வேண்டாம்.'))+
+ group(t('03 / Liability & interest','03 / பொறுப்பும் வட்டியும்'),
+ field('fault','Victim’s contributory negligence (%)','பாதிக்கப்பட்டவரின் பங்களிப்பு அலட்சியம் (%)',{max:100,wide:true})+
+ note('Use only the victim’s share of fault. Do not enter another vehicle’s share.','பாதிக்கப்பட்டவரின் தவறு மட்டுமே. மற்ற வாகனத்தின் பங்கை இட வேண்டாம்.')+
+ field('interest','Simple interest (% p.a.)','ஆண்டு தனிவட்டி (%)',{max:100})+field('daysOff','Excluded days','விலக்கப்பட்ட நாட்கள்',{step:1,max:110000})+
+ field('start','Interest from','வட்டி தொடக்கம்',{date:true})+field('end','Calculate up to','வட்டி முடிவு',{date:true})+
+ field('exclude','Gross amount excluded from interest (₹)','வட்டி விலக்குத் தொகை, கழிவுக்கு முன் (₹)',{wide:true})+
+ note('Follow the order. Start no earlier than the petition date. Enter any non-interest-bearing amount before fault reduction, including future treatment if directed.','உத்தரவின்படி மனு தேதிக்கு முன்பில்லாத தொடக்க நாளை இடவும். எதிர்காலச் சிகிச்சை உள்ளிட்ட வட்டி விலக்குத் தொகையை அலட்சியக் கழிவுக்கு முன் உள்ளிடவும்.'))+
+ '<div class="actions"><button class="primary">'+t('Calculate compensation','இழப்பீட்டைக் கணக்கிடு')+'</button><button type="button" id="example">'+t('Try sample','மாதிரி')+'</button><button type="button" id="clear">'+t('Clear','அழி')+'</button></div></form><aside id="result" tabindex="-1" aria-live="polite"></aside></div>'+
+ '<details class="law"><summary>'+t('Calculation method & legal authorities','கணக்கீட்டு முறை மற்றும் தீர்ப்புகள்')+'</summary>'+
+ '<p>Sarla Verma v. DTC, (2009) 6 SCC 121 · <a href="https://api.sci.gov.in/supremecourt/2013/38980/38980_2013_Judgement_31-Oct-2017.pdf">National Insurance Co. Ltd. v. Pranay Sethi, (2017) 16 SCC 680</a></p>'+
+ note('Age → multiplier','வயது → பெருக்கி')+'18–25 ×18 · 26–30 ×17 · 31–35 ×16 · 36–40 ×15 · 41–45 ×14 · 46–50 ×13 · 51–55 ×11 · 56–60 ×9 · 61–65 ×7 · 66–70 ×5.'+
+ note('Automatic fatal claim additions for permanent / fixed or self-employed work respectively, by completed age. Under 40 → 50/40%, 40–49 → 30/25%, 50–59 → 15/10%, 60+ → 0%. Verify boundaries. Conventional base figures are ₹15,000 each for estate and funeral, ₹40,000 per eligible consortium recipient, with 10% revisions every three years.','உயிரிழப்பில் நிரந்தர வேலை / நிலையான ஊதியம் அல்லது சுயதொழில் உயர்வுகள். 40க்கு கீழ் 50/40%, 40–49க்கு 30/25%, 50–59க்கு 15/10%, 60 முதல் 0%. அடிப்படைத் தொகைகள் சொத்திழப்பு மற்றும் இறுதிச் சடங்குக்கு தலா ₹15,000, உறவிழப்புக்கு நபருக்கு ₹40,000. மூன்றாண்டுக்கு 10% உயர்வு.')+
+ '<p>Raj Kumar v. Ajay Kumar, (2011) 1 SCC 343 · Magma General Insurance Co. Ltd. v. Nanu Ram, (2018) 18 SCC 130 · <a href="https://api.sci.gov.in/judgment/judis/42673.pdf">Khenyei v. New India Assurance Co. Ltd., (2015) 9 SCC 273</a> · <a href="https://www.indiacode.nic.in/bitstream/123456789/1798/1/eng.pdf">Motor Vehicles Act, 1988 §§ 166, 168, 171</a></p>'+
+ note('Injury estimates use occupational earning loss without deducting personal expenses. Simple interest uses elapsed days (end minus start less excluded days) / 365 on the eligible net amount. No staged deposits, rate changes or prior payments. Figures display up to two decimals.','காயத்திற்குத் தனிப்பட்ட செலவுக் கழிவு இல்லை. தகுதியான நிகரத் தொகைக்கு வட்டி நாட்கள் (முடிவு − தொடக்கம் − விலக்கு) / 365. முன்பணம், தவணை, வட்டி மாற்றம் சேர்க்கப்படவில்லை. இரண்டு தசம இடங்கள் வரை காட்டப்படும்.')+
+ '</details><footer>'+t('Runs on your device. No case data is sent by this calculator. Verify evidence, rates and applicable law before filing.','கணக்கீடு உங்கள் சாதனத்தில் நடைபெறும். வழக்கு விவரங்களை இக்கருவி அனுப்பாது. தாக்கலுக்கு முன் சான்றுகளையும் சட்டத்தையும் சரிபார்க்கவும்.')+'</footer>';
+ const form=$('form');
+ for(const [id,v] of Object.entries(values))if($(id))$(id).value=v;
+ $('death').onclick=()=>switchMode(false);
+ $('hurt').onclick=()=>switchMode(true);
+ $('clear').onclick=()=>{sample=false;shown=false;render();$('age').focus()};
+ $('example').onclick=()=>{
+ if(sample!==true && $('income').value && !window.confirm(t('Replace the current inputs with sample figures?', 'தற்போதைய விவரங்களை மாதிரித் தொகைகளால் மாற்றவா?')))return;
+ sample=true;render(injury?{age:35,income:30000,loss:25,medical:50000,past:30000}:{age:35,income:30000,job:'fixed',share:3,basis:'2',estate:18150,funeral:18150,unit:48400,count:2});formSubmit()
+ };
+ if(!injury)$('basis').onchange=()=>{
+ const n=$('basis').value;
+ if(n!=='manual'){
+ const preset=[15000,16500,18150,19965][n];
+ $('estate').value=$('funeral').value=preset;$('unit').value=[40000,44000,48400,53240][n]
+ }
+ empty()
+ };
+ form.oninput=e=>{
+ if(sample)sample="modified"; if(["unit","estate","funeral"].includes(e.target.id))$('basis').value='manual';
+ empty()
+ };
+ form.onsubmit=e=>{e.preventDefault();formSubmit()};
+ empty();
 }
-form.oninput=form.onreset=clearResult;
-form.onsubmit=e=>{e.preventDefault();show(false)};
-get('sample').onclick=()=>{
- form.reset();get('age').value=35;get('income').value=30000;get('job').value='fixed';get('share').value='3';show(true)
-};
-printBtn.onclick=()=>window.print();clearResult();
+function empty(){
+ shown=false;
+ $('result').innerHTML='<div class="hero"><div class="tag">MACT / '+mode()+'</div><p>'+t('Estimated compensation','மதிப்பிடப்பட்ட இழப்பீடு')+'</p><strong>₹ —</strong></div><div class="pad">'+note('Complete the form for a printable breakdown, or try an example. Each claim type keeps its inputs until you clear it or leave this page.','பிரிவுவாரிக் கணக்கிற்கு விவரங்களை நிரப்பவும் அல்லது மாதிரியைப் பார்க்கவும். ஒவ்வொரு படிவமும் பக்கத்தை விட்டு வெளியேறும் வரை அல்லது அழிக்கும் வரை இருக்கும்.')+'<button id="try">'+t('Try sample case','மாதிரி வழக்கைக் காண்க')+'</button></div>';
+ $('try').onclick=$('example').onclick
+}
+const drafts={};
+function switchMode(next){
+ if(injury!==next){drafts[injury]={values:data(),sample,shown};
+ const draft=drafts[next]||{};
+ injury=next;sample=draft.sample||false;render(draft.values);
+ if(draft.shown)formSubmit(false)}
+}
+function data(){return Object.fromEntries(new FormData($('form')))}
+$('language').onclick=()=>{const v=data(),restore=shown;tamil=!tamil;render(v);if(restore)formSubmit(false)};
+function compute(v,inj){
+ const num=k=>Number(v[k]||0);
+ const age=num('age'),income=num('income');
+ const m=[18,17,16,15,14,13,11,9,7,5][[25,30,35,40,45,50,55,60,65,70].findIndex(u=>age<=u)];
+ const auto=(v.job==='permanent'?[50,30,15,0]:[40,25,10,0])[age<40?0:age<50?1:age<60?2:3];
+ const fp=inj?num('fp'):v.rate==='auto'?auto:num('rate');
+ const adjusted=income*(100+fp)/100;
+ const d=inj?0:parseInt(v.share,10);
+ const annual=inj?adjusted*12*num('loss')/100:adjusted*12*(d-1)/d;
+ const base=annual*m;
+ const extras=(inj?['past',...amounts.map(a=>a[0])]:['estate','funeral','medical','other']).map(k=>[k,num(k)]);
+ if(!inj){
+ if(num('count')&&!num('unit'))throw Error(t('Enter the consortium amount per eligible person.','உறவிழப்புத் தொகையை நபர் ஒன்றுக்கு உள்ளிடவும்.'));
+ if(num('unit')&&!v.count)throw Error(t('Enter the number eligible for consortium, including 0 if none.','உறவிழப்புக்குத் தகுதியுள்ளோர் எண்ணிக்கையை இடவும். இல்லையெனில் 0 இடவும்.'));
+ extras.push(['consortium',num('unit')*num('count')])
+ }
+ const gross=extras.reduce((sum,item)=>sum+item[1],base);
+ const factor=(100-num('fault'))/100,net=gross*factor;
+ const rate=num('interest'),excluded=num('exclude'),skip=num('daysOff');
+ if(excluded>gross+1e-7)throw Error(t('Interest exclusion exceeds gross compensation.','வட்டி விலக்கு மொத்த இழப்பீட்டை விட அதிகம்.'));
+ if(!rate&&(v.start||v.end||skip||excluded))throw Error(t('Enter the interest rate or clear all interest details.','வட்டி விகிதத்தை இடவும் அல்லது வட்டி விவரங்களை நீக்கவும்.'));
+ if(rate&&(!v.start||!v.end))throw Error(t('Enter both dates to calculate interest.','வட்டிக்கு இரு தேதிகளையும் இடவும்.'));
+ const days=rate?(Date.parse(v.end)-Date.parse(v.start))/86400000-skip:0;
+ if(!Number.isFinite(days)||days<0)throw Error(t('Check date order and excluded days.','தேதி வரிசை மற்றும் விலக்கு நாட்களைச் சரிபார்க்கவும்.'));
+ const principal=Math.max(0,(gross-excluded)*factor);
+ const interest=principal*rate*days/36500;
+ return {age,income,m,fp,adjusted,annual,base,extras,gross,net,rate,days,principal,interest,total:net+interest,excluded,skip,d}
+}
+function formSubmit(focus=true){
+ const v=data(),panel=$('result');
+ let r;
+ try{r=compute(v,injury)}catch(e){
+ empty();const err=document.createElement('p');err.textContent=e.message;err.setAttribute('role','alert');err.className='pad';panel.prepend(err);panel.focus();return
+ }
+ shown=true;
+ const row=(name,value,bold=false)=>'<div class="line'+(bold?' total':'')+'"><span>'+name+'</span><b>'+value+'</b></div>';
+ const cash=(name,value,bold)=>row(name,money(value),bold);
+ const title=name=>'<h3>'+name+'</h3>';
+ const choice=id=>$(id).selectedOptions[0].textContent;
+ const date=x=>x.split('-').reverse().join('/');
+ panel.innerHTML='<div class="hero"><div class="tag">MACT / '+mode()+' · '+(sample==='modified'?t('EDITED SAMPLE','திருத்திய மாதிரி'):sample?t('SAMPLE','மாதிரி'):t('ESTIMATE','மதிப்பீடு'))+'</div><p>'+t('Compensation worksheet','இழப்பீட்டுக் கணக்கீட்டு அறிக்கை')+'</p><strong>'+money(r.total)+'</strong>'+
+ t('Principal and simple interest','அசலும் தனிவட்டியும்')+'</div><div class="pad">'+
+ row(labels.age,r.age)+(!injury?row(labels.job,choice('job'))+row(labels.share,choice('share')):'')+
+ title(injury?t('Future earnings loss','எதிர்கால வருமான இழப்பு'):t('Loss of dependency','சார்புநிலை இழப்பு'))+
+ cash(labels.income,r.income)+cash(t('Future prospects','வருமான உயர்வு')+' · '+r.fp+'%'+(!injury&&v.rate==='auto'?'':t(' (entered)',' (உள்ளீடு)')),r.adjusted-r.income)+
+ cash(t('Adjusted monthly income','திருத்திய மாத வருமானம்'),r.adjusted)+
+ (injury?row(labels.loss,v.loss+'%'):cash(t('Less personal expenses','தனிப்பட்ட செலவுக் கழிவு')+' · 1/'+r.d,r.adjusted/r.d))+
+ cash(t('Annual loss','ஆண்டு இழப்பு'),r.annual)+row(t('Age multiplier','வயது பெருக்கி'),'× '+r.m)+
+ cash(t('Annual loss × multiplier','ஆண்டு இழப்பு × பெருக்கி'),r.base,true)+
+ title(t('Other heads','பிற இழப்பீடுகள்'))+
+ r.extras.map(([id,value])=>cash(id==='consortium'?t('Consortium','உறவிழப்பு')+' · '+(v.count||0)+' × '+money(+v.unit):labels[id],value)).join('')+
+ cash(t('Gross compensation','மொத்த இழப்பீடு'),r.gross,true)+
+ cash(t('Less fault share','அலட்சியக் கழிவு')+' · '+(+v.fault)+'%',r.gross-r.net)+
+ cash(t('Net principal','நிகர அசல்'),r.net,true)+
+ title(t('Simple interest','தனிவட்டி'))+
+ (r.rate?row(date(v.start)+' – '+date(v.end),r.rate+'% p.a.')+
+ row(labels.daysOff,r.skip)+cash(labels.exclude,r.excluded)+cash(t('Interest-bearing principal','வட்டிக்குரிய அசல்'),r.principal):'')+
+ cash(t('Interest','வட்டி')+' · '+r.days+'/365',r.interest)+cash(t('Total estimate','மொத்த மதிப்பீடு'),r.total,true)+
+ note('Working estimate only. Check omitted heads, entitlement, evidence and the order. Rounded for display. No credit for deposits.','வரைவு மதிப்பீடு மட்டுமே. விடுபட்ட தொகை, தகுதி, சான்று, உத்தரவைச் சரிபார்க்கவும். முன்பணம் கழிக்கப்படவில்லை.')+
+ '<small>LegaltechPrabha · MACT 2.0 · '+(injury?'Raj Kumar (2011) 1 SCC 343':'Sarla Verma (2009) 6 SCC 121')+' · Pranay Sethi (2017) 16 SCC 680 · MV Act §§ 166, 168, 171</small>'+
+ '<button class="primary" id="print">'+t('Print / Save PDF','அச்சிடு / PDF சேமி')+'</button></div>';
+ $('print').onclick=()=>window.print();
+ if(focus){panel.focus();panel.scrollIntoView({block:'start'})}
+}
+render();
 </script>
 </html>
